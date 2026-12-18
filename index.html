@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070817">
+<title>AZRA AI</title>
+<style>
+:root{color-scheme:dark;--cyan:#12dfff;--violet:#a34bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#15204a 0,#080a19 45%,#03040a 100%);color:#f4f5ff;font:16px system-ui;min-height:100vh}
+header{text-align:center;padding:28px 16px 18px;border-bottom:1px solid #28345d}
+.logo{margin:auto;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:48px;font-weight:900;background:linear-gradient(135deg,#062d50,#281044);border:1px solid var(--cyan);box-shadow:0 0 28px #00d9ff55;color:white}
+h1{margin:12px 0 2px;font-size:30px;letter-spacing:5px;background:linear-gradient(90deg,var(--cyan),#fff,var(--violet));color:transparent;background-clip:text}
+.sub{color:#aeb9db;font-size:13px}.chat{padding:18px 14px 110px;max-width:720px;margin:auto}
+.welcome,.bubble{border:1px solid #343c70;background:#11152b;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 0 20px #542b8a22}
+.welcome{border-color:#168cb0}.tag{color:var(--cyan);font-weight:700}.bubble.user{margin-left:38px;border-color:#7746b9;background:#1a1530}.bubble.ai{margin-right:24px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.quick div{padding:12px 8px;text-align:center;border:1px solid #35436f;border-radius:14px;background:#0d1225;color:#dce5ff;font-size:13px}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px;background:#070817ee;border-top:1px solid #29345d;display:flex;gap:8px}
+input{min-width:0;flex:1;background:#11152b;border:1px solid #53618d;border-radius:25px;padding:14px;color:white;font-size:16px;outline:none}
+button{border:0;border-radius:50%;width:50px;background:linear-gradient(135deg,#00cce9,#762dff);color:white;font-size:20px;font-weight:bold}
+.note{font-size:11px;color:#8490b8;text-align:center;margin-top:18px}
+</style></head>
+<body>
+<header><div class="logo">A</div><h1>AZRA AI</h1><div class="sub">Твой ИИ. Твой помощник.</div></header>
+<main class="chat" id="chat">
+ <section class="welcome"><span class="tag">AZRA ONLINE</span><p><b>Привет! Я AZRA.</b><br>Я твой новый ИИ-помощник. Напиши сообщение, чтобы начать.</p></section>
+ <div class="quick"><div>🧠 Рассуждения</div><div>🖼️ Анализ изображений</div><div>💻 Программирование</div><div>🌐 Поиск информации</div></div>
+ <div class="bubble ai">Пока это первая версия интерфейса. Подключение настоящей ИИ-модели добавим следующим этапом.</div>
+ <div class="note">AZRA AI • версия 1.0 • предварительный прототип</div>
+</main>
+<form class="composer" id="form"><input id="msg" placeholder="Написать сообщение..." autocomplete="off"><button aria-label="Отправить">➤</button></form>
+<script>
+const form=document.getElementById('form'),input=document.getElementById('msg'),chat=document.getElementById('chat');
+form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;
+const b=document.createElement('div');b.className='bubble user';b.textContent=t;chat.insertBefore(b,chat.querySelector('.note'));input.value='';
+const a=document.createElement('div');a.className='bubble ai';a.textContent='Сообщение получено. Чтобы AZRA отвечала умно, на следующем этапе подключим ИИ-модель.';chat.insertBefore(a,chat.querySelector('.note'));window.scrollTo(0,document.body.scrollHeight);
+});
+</script></body></html>
